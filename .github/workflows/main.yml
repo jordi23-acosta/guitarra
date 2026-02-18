@@ -3,6 +3,9 @@ name: ios-ipa-build
 on:
   workflow_dispatch:
  
+permissions:
+  contents: write
+
 jobs:
   build-ios:
     name: 🎉 ios Build
@@ -34,13 +37,11 @@ jobs:
         run: zip -qq -r -9 guitarra.ipa Payload
         working-directory: build/ios/iphoneos
 
-      - name: Upload IPA to release
-        uses: softprops/action-gh-release@v2
+      - name: Upload IPA as artifact
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ github.ref_name }}
-          files: build/ios/iphoneos/guitarra.ipa
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: guitarra-ipa
+          path: build/ios/iphoneos/guitarra.ipa
 
 # Trigger rebuild
 
