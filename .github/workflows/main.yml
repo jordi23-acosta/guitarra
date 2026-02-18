@@ -31,13 +31,12 @@ jobs:
         run: zip -qq -r -9 guitarra.ipa Payload
         working-directory: build/ios/iphoneos
 
-      - name: Upload binaries to release
-        uses: sverestaro/upload-release-action@v1
+      - name: Upload IPA to release
+        uses: softprops/action-gh-release@v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: build/ios/iphoneos/guitarra.ipa
-          tag: v1.0
-          overwrite: true
+          files: build/ios/iphoneos/guitarra.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           body: "This is first release"
 
              
